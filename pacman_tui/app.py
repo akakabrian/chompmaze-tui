@@ -272,6 +272,29 @@ class PacManApp(App):
         self.paused = False
         self._tick_timer = None
 
+    # ---- RL hooks (headless; no Textual required) ----------------------
+
+    def game_state_vector(self):
+        from . import rl_hooks
+        if self.game is None:
+            self.reset_game()
+        return rl_hooks.state_vector(self.game)
+
+    def game_reward(self, prev_score: int = 0, prev_lives: int = 3,
+                    prev_won: bool = False) -> float:
+        from . import rl_hooks
+        return rl_hooks.compute_reward(
+            prev_score, prev_lives, prev_won, self.game)
+
+    def is_terminal(self) -> bool:
+        from . import rl_hooks
+        if self.game is None:
+            return False
+        return rl_hooks.is_terminal(self.game)
+
+    def reset_game(self) -> None:
+        self.game = Game.new(level=self._initial_level)
+
     def compose(self) -> ComposeResult:
         yield Header(show_clock=False)
         self.board = BoardView(self, id="board")
