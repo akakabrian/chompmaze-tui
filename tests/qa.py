@@ -157,7 +157,7 @@ async def s_ghosts_reverse_on_power(app, pilot):
     g.frightened_ticks_left = dur
     for gh in g.ghosts:
         if not gh.in_pen and not gh.is_eaten:
-            gh.facing = tuple(-x for x in gh.facing)  # type: ignore
+            gh.facing = (-gh.facing[0], -gh.facing[1])
     # facing should be flipped
     blinky2 = next(gg for gg in g.ghosts if gg.name == "blinky")
     assert blinky2.facing == (-facing_before[0], -facing_before[1])

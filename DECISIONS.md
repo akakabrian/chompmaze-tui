@@ -184,3 +184,16 @@ pacman-tui/
     ├── playtest.py
     └── perf.py
 ```
+
+## Performance baseline and polish recheck (2026-04-23)
+
+Measured with `tests/perf.py` on the build commit (`7a538a5`) and this
+polish pass:
+
+| metric                  | build baseline | polish recheck | delta |
+|-------------------------|---------------:|---------------:|------:|
+| `Game.new()`            | 112.4 µs       | 119.0 µs       | +5.9% |
+| `Game.tick()`           | 1.6 µs         | 1.6 µs         | +0.0% |
+| `BoardView.render_line` | 52.0 µs        | 56.1 µs        | +7.9% |
+
+No regressions exceed the polish threshold of 20%.

@@ -78,7 +78,7 @@ PEN_EXIT = (13, 12)     # one tile above the door
 
 # Phase cycle for level 1 (ticks, not seconds; ~8Hz → 7s=56 ticks).
 # [(mode, ticks)]
-PHASE_CYCLE_L1: list[tuple[str, int]] = [
+PHASE_CYCLE_L1: list[tuple[Mode, int]] = [
     ("scatter", 56),
     ("chase",  160),
     ("scatter", 56),
@@ -171,7 +171,7 @@ class Game:
     lives: int = 3
     level: int = 1
     # Phase cycle state.
-    phase_cycle: list[tuple[str, int]] = field(
+    phase_cycle: list[tuple[Mode, int]] = field(
         default_factory=lambda: list(PHASE_CYCLE_L1)
     )
     phase_index: int = 0
@@ -391,7 +391,7 @@ class Game:
                 self.phase_index = min(self.phase_index + 1,
                                        len(self.phase_cycle) - 1)
                 nm, n = self.phase_cycle[self.phase_index]
-                self.mode = nm  # type: ignore[assignment]
+                self.mode = nm
                 self.phase_ticks_left = n
                 if nm != old:
                     # force reverse on all active ghosts
@@ -737,8 +737,8 @@ class Game:
                 if (nx, ny) == target:
                     # walk back to first step
                     prev: tuple[int, int] | None = (nx, ny)
-                    while True:
-                        parent = seen[prev]    # type: ignore[index]
+                    while prev is not None:
+                        parent = seen[prev]
                         if parent == start or parent is None:
                             return prev
                         prev = parent
