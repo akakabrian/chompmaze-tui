@@ -1,4 +1,7 @@
 # chompmaze-tui
+
+> Inspired by Pac-Man (1980, Namco). Trademarks belong to their respective owners. Unaffiliated fan project.
+
 Eat the dots. Flee the ghosts.
 
 ![Hero](screenshots/hero.svg)
