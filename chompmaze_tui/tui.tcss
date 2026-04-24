@@ -1,4 +1,4 @@
-/* pacman-tui stylesheet. 4-panel: Board / Status / Controls / Log. */
+/* chompmaze-tui stylesheet. 4-panel: Board / Status / Controls / Log. */
 
 Screen {
     layout: horizontal;

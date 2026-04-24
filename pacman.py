@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Entry point for pacman-tui."""
+"""Entry point for chompmaze-tui."""
 
 from __future__ import annotations
 
 import argparse
 import sys
 
-from pacman_tui.app import run
+from chompmaze_tui.app import run
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(
-        prog="pacman-tui",
+        prog="chompmaze-tui",
         description=(
             "Terminal maze-chase game in the Pac-Man tradition "
             "(clean-room reimplementation)."

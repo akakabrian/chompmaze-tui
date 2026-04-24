@@ -1,4 +1,4 @@
-"""Headless QA driver for pacman-tui.
+"""Headless QA driver for chompmaze-tui.
 
     python -m tests.qa
     python -m tests.qa ghost
@@ -13,10 +13,10 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Awaitable, Callable
 
-from pacman_tui.app import PacManApp
-from pacman_tui import engine as E
-from pacman_tui import maze as M
-from pacman_tui.engine import (
+from chompmaze_tui.app import PacManApp
+from chompmaze_tui import engine as E
+from chompmaze_tui import maze as M
+from chompmaze_tui.engine import (
     D_DOWN, D_LEFT, D_NONE, D_RIGHT, D_UP, Game, Ghost,
     SCATTER_CORNERS,
 )

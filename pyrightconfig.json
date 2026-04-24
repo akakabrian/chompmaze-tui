@@ -1,6 +1,6 @@
 {
   "include": [
-    "pacman_tui",
+    "chompmaze_tui",
     "tests"
   ],
   "venvPath": ".",

@@ -1,5 +1,5 @@
 [project]
-name = "pacman-tui"
+name = "chompmaze-tui"
 version = "0.1.0"
 description = "Terminal-native maze-chase in the Pac-Man tradition (clean-room)"
 requires-python = ">=3.10"
@@ -12,7 +12,7 @@ requires = ["setuptools"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
-packages = ["pacman_tui"]
+packages = ["chompmaze_tui"]
 
 [tool.setuptools.package-data]
-pacman_tui = ["tui.tcss"]
+chompmaze_tui = ["tui.tcss"]

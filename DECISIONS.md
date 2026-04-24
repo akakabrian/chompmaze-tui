@@ -1,4 +1,4 @@
-# pacman-tui — Design Decisions
+# chompmaze-tui — Design Decisions
 
 ## Licensing: clean-room, discrete code names
 
@@ -28,7 +28,7 @@ palette; the engine is independent.
 ## Pattern alignment with sibling projects
 
 - **sokoban-tui, loderunner-tui, crimson-fields-tui**: pure-Python
-  engine (no native vendor). pacman-tui joins them.
+  engine (no native vendor). chompmaze-tui joins them.
 - 4-panel Textual TUI (Board / Status / Controls / Log).
 - QA harness via `App.run_test()` + `Pilot` — 30+ scenarios before
   polish.
@@ -166,12 +166,12 @@ becomes "eaten" (eyes only) and heads back to the pen.
 ## Layout
 
 ```
-pacman-tui/
+chompmaze-tui/
 ├── pacman.py                    # entry
 ├── pyproject.toml
 ├── Makefile
 ├── DECISIONS.md
-├── pacman_tui/
+├── chompmaze_tui/
 │   ├── __init__.py
 │   ├── engine.py                # Game, tick, ghost AI, modes
 │   ├── maze.py                  # canonical maze string + parser

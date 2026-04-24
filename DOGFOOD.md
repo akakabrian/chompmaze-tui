@@ -1,10 +1,12 @@
-# DOGFOOD — pacman-tui
+# DOGFOOD — pacman
 
-_Session: 2026-04-23T09:02:10, driver: pilot, duration: 4.0 min_
+_Session: 2026-04-23T14:45:19, driver: pty, duration: 1.5 min_
+
+**PASS** — ran for 1.0m, captured 15 snap(s), 1 milestone(s), 0 blocker(s), 0 major(s).
 
 ## Summary
 
-Ran a rule-based exploratory session via `pilot` driver. Found 2 UX note(s). Game reached 88 unique state snapshots.
+Ran a rule-based exploratory session via `pty` driver. Found no findings worth flagging. Game reached 70 unique state snapshots. Captured 1 milestone shot(s); top candidates promoted to `screenshots/candidates/`. 1 coverage note(s) — see Coverage section.
 
 ## Findings
 
@@ -25,16 +27,28 @@ _None._
 _None._
 
 ### UX (feel-better-ifs)
-- **[U1] game-over happens but rule-based explorer can only recover via r/enter/escape probes**
-  - 35 state samples were dead=True. Explorer auto-tried restart keys; if recovery was flaky, that's a real UX point for a human tester to chase.
-- **[U2] coverage self-report: 640 key presses across 56 unique keys**
-  - Unique keys exercised: +, ,, -, ., /, 0, 1, 2, 3, 4, 5, :, ;, =, ?, R, [, ], a, b, backspace, c, ctrl+l, d, delete, down, end, enter, escape, f1, f2, h, home, j, k, l, left, m, n, p ...
 
-## Coverage notes
+_None._
 
-- Driver backend: `pilot`
-- Keys pressed: 640 (unique: 56)
-- State samples: 120 (unique: 88)
-- Score samples: 120
-- Phase durations (s): A=108.9, B=62.0, C=24.0
-- Snapshots: `/home/brian/AI/projects/tui-dogfood/reports/snaps/pacman-tui-20260423-085855`
+## Coverage
+
+- Driver backend: `pty`
+- Keys pressed: 490 (unique: 29)
+- State samples: 79 (unique: 70)
+- Score samples: 0
+- Milestones captured: 1
+- Phase durations (s): A=41.0, B=12.2, C=9.0
+- Snapshots: `/home/brian/AI/projects/tui-dogfood/reports/snaps/pacman-20260423-144414`
+
+Unique keys exercised: /, 3, 5, :, ?, H, R, ], c, down, enter, escape, f2, h, k, left, m, n, p, question_mark, r, right, shift+slash, shift+tab, space, up, v, w, z
+
+### Coverage notes
+
+- **[CN1] Phase B exited early due to saturation**
+  - State hash unchanged for 10 consecutive samples during the stress probe; remaining keys skipped.
+
+## Milestones
+
+| Event | t (s) | Interest | File | Note |
+|---|---|---|---|---|
+| first_input | 0.5 | 0.0 | `pacman-20260423-144414/milestones/first_input.txt` | key=right |

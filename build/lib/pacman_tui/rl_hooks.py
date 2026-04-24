@@ -1,4 +1,4 @@
-"""RL exposure hooks for pacman-tui.
+"""RL exposure hooks for chompmaze-tui.
 
 Headless — wraps engine.Game. No Textual involved.
 

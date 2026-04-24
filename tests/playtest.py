@@ -7,7 +7,7 @@ simple pattern produces legal state transitions and final metrics.
 
 from __future__ import annotations
 
-from pacman_tui.engine import D_DOWN, D_LEFT, D_RIGHT, D_UP, Game
+from chompmaze_tui.engine import D_DOWN, D_LEFT, D_RIGHT, D_UP, Game
 
 
 def play(n_ticks: int = 500) -> dict:

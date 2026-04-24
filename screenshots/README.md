@@ -1,4 +1,4 @@
-# pacman-tui screenshots
+# chompmaze-tui screenshots
 
 ![hero](hero.svg)
 

@@ -1,4 +1,4 @@
-# pacman-tui
+# chompmaze-tui
 Eat the dots. Flee the ghosts.
 
 ![Hero](screenshots/hero.svg)
@@ -15,8 +15,8 @@ The maze is dark. The dots are yellow. The ghosts have personalities — and yes
 
 ## Install & Run
 ```bash
-git clone https://github.com/akakabrian/pacman-tui
-cd pacman-tui
+git clone https://github.com/akakabrian/chompmaze-tui
+cd chompmaze-tui
 make
 make run
 ```

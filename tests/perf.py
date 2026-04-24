@@ -1,4 +1,4 @@
-"""Performance baseline for pacman-tui.
+"""Performance baseline for chompmaze-tui.
 
 Times the hot paths:
   * Game.new() — full maze parse + actor init
@@ -12,8 +12,8 @@ from __future__ import annotations
 
 import time
 
-from pacman_tui.engine import D_LEFT, Game
-from pacman_tui.app import BoardView, PacManApp
+from chompmaze_tui.engine import D_LEFT, Game
+from chompmaze_tui.app import BoardView, PacManApp
 
 
 def _time(fn, n: int) -> float:

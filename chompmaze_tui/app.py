@@ -1,4 +1,4 @@
-"""Textual TUI for pacman-tui.
+"""Textual TUI for chompmaze-tui.
 
 Panels: Board / Status / Controls / Log.
 
